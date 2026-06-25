@@ -1,0 +1,285 @@
+Christabel Kukuwa Eyiah
+19582028
+Cohort C
+
+Question 7.24:
+MariaDB [(none)]> CREATE DATABASE Projects;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> USE Projects;
+Database changed
+MariaDB [Projects]> CREATE TABLE Department (
+    ->     deptNo      INT PRIMARY KEY,
+    ->     deptName    VARCHAR(50) NOT NULL,
+    ->     mgrEmpNo    INT
+    -> );
+MariaDB [Projects]> INSERT INTO Department (deptNo, deptName, mgrEmpNo)
+    -> VALUES
+    -> (1, 'Human Resources', NULL),
+    -> (2, 'Software Development', NULL),
+    -> (3, 'Finance', NULL),
+    -> (4, 'Marketing', NULL),
+    -> (5, 'Research', NULL),
+    -> (6, 'Quality Assurance', NULL),
+    -> (7, 'IT Support', NULL),
+    -> (8, 'Operations', NULL),
+    -> (9, 'Sales', NULL),
+    -> (10, 'Administration', NULL);
+Query OK, 10 rows affected (0.005 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+MariaDB [Projects]> CREATE TABLE Employee (
+    ->     empNo       INT PRIMARY KEY,
+    ->     fName       VARCHAR(30) NOT NULL,
+    ->     lName       VARCHAR(30) NOT NULL,
+    ->     address     VARCHAR(100),
+    ->     DOB         DATE,
+    ->     sex         CHAR(1)
+    ->                 CHECK (sex IN ('M', 'F')),
+    ->     position    VARCHAR(30)
+    ->                 CHECK (position IN
+    ->                 ('Manager',
+    ->                  'Team Leader',
+    ->                  'Analyst',
+    ->                  'Software Developer')),
+    ->     deptNo      INT,
+    ->     FOREIGN KEY (deptNo)
+    ->         REFERENCES Department(deptNo)
+    -> );
+Query OK, 0 rows affected (0.010 sec)
+
+MariaDB [Projects]> INSERT INTO Employee
+    -> (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES
+    -> (101, 'John', 'Mensah', 'Accra', '1985-05-12', 'M', 'Manager', 1),
+    -> (102, 'Ama', 'Boateng', 'Kumasi', '1990-03-22', 'F', 'Team Leader', 2),
+    -> (103, 'Kwame', 'Asante', 'Takoradi', '1988-08-15', 'M', 'Analyst', 3),
+    -> (104, 'Abena', 'Owusu', 'Cape Coast', '1992-01-10', 'F', 'Software Developer', 2),
+    -> (105, 'Kofi', 'Antwi', 'Tamale', '1987-07-18', 'M', 'Manager', 4),
+    -> (106, 'Esi', 'Adjei', 'Sunyani', '1993-09-25', 'F', 'Analyst', 5),
+    -> (107, 'Yaw', 'Darko', 'Ho', '1991-11-30', 'M', 'Software Developer', 6),
+    -> (108, 'Akosua', 'Nyarko', 'Bolgatanga', '1989-06-05', 'F', 'Team Leader', 7),
+    -> (109, 'Kojo', 'Baah', 'Tema', '1986-04-14', 'M', 'Manager', 8),
+    -> (110, 'Efua', 'Ansah', 'Koforidua', '1994-12-20', 'F', 'Software Developer', 9);
+Query OK, 10 rows affected (0.004 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 101 WHERE deptNo = 1;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 102 WHERE deptNo = 2;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 103 WHERE deptNo = 3;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 105 WHERE deptNo = 4;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 106 WHERE deptNo = 5;
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 107 WHERE deptNo = 6;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 108 WHERE deptNo = 7;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 109 WHERE deptNo = 8;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 110 WHERE deptNo = 9;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> UPDATE Department SET mgrEmpNo = 101 WHERE deptNo = 10;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [Projects]> CREATE TABLE Project (
+    ->     projNo      INT PRIMARY KEY,
+    ->     projName    VARCHAR(50) NOT NULL,
+    ->     deptNo      INT,
+    ->     FOREIGN KEY (deptNo)
+    ->         REFERENCES Department(deptNo)
+    -> );
+Query OK, 0 rows affected (0.011 sec)
+
+MariaDB [Projects]> INSERT INTO Project
+    -> (projNo, projName, deptNo)
+    -> VALUES
+    -> (201, 'Payroll System', 1),
+    -> (202, 'Mobile Banking App', 2),
+    -> (203, 'Budget Analysis', 3),
+    -> (204, 'Marketing Campaign', 4),
+    -> (205, 'AI Research', 5),
+    -> (206, 'Testing Framework', 6),
+    -> (207, 'Helpdesk System', 7),
+    -> (208, 'Supply Chain System', 8),
+    -> (209, 'Sales Dashboard', 9),
+    -> (210, 'Office Automation', 10);
+Query OK, 10 rows affected (0.005 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [Projects]> CREATE TABLE WorksOn (
+    ->     empNo           INT,
+    ->     projNo          INT,
+    ->     dateWorked      DATE,
+    ->     hoursWorked     INT
+    ->                     CHECK (hoursWorked BETWEEN 0 AND 40),
+    ->
+    ->     PRIMARY KEY (empNo, projNo, dateWorked),
+    ->
+    ->     FOREIGN KEY (empNo)
+    ->         REFERENCES Employee(empNo),
+    ->
+    ->     FOREIGN KEY (projNo)
+    ->         REFERENCES Project(projNo)
+    -> );
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [Projects]>
+MariaDB [Projects]> ALTER TABLE Department
+    -> ADD CONSTRAINT FK_Manager
+    -> FOREIGN KEY (mgrEmpNo)
+    -> REFERENCES Employee(empNo);
+Query OK, 10 rows affected (0.027 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [Projects]> INSERT INTO WorksOn
+    -> (empNo, projNo, dateWorked, hoursWorked)
+    -> VALUES
+    -> (101, 201, '2025-07-01', 32),
+    -> (102, 202, '2025-07-01', 40),
+    -> (103, 203, '2025-07-02', 25),
+    -> (104, 202, '2025-07-02', 38),
+    -> (105, 204, '2025-07-03', 30),
+    -> (106, 205, '2025-07-03', 28),
+    -> (107, 206, '2025-07-04', 35),
+    -> (108, 207, '2025-07-04', 22),
+    -> (109, 208, '2025-07-05', 40),
+    -> (110, 209, '2025-07-05', 36);
+Query OK, 10 rows affected (0.013 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+
+Question 7.25:
+MariaDB [Projects]> CREATE VIEW FemaleManagerProjects AS
+    -> SELECT
+    ->     p.projNo,
+    ->     p.projName,
+    ->     d.deptName,
+    ->     e.empNo AS managerNo,
+    ->     CONCAT(e.fName, ' ', e.lName) AS managerName
+    -> FROM Project p
+    -> JOIN Department d
+    ->     ON p.deptNo = d.deptNo
+    -> JOIN Employee e
+    ->     ON d.mgrEmpNo = e.empNo
+    -> WHERE e.sex = 'F'
+    -> ORDER BY p.projNo;
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [Projects]> SELECT * FROM FemaleManagerProjects;
++--------+--------------------+----------------------+-----------+---------------+
+| projNo | projName           | deptName             | managerNo | managerName   |
++--------+--------------------+----------------------+-----------+---------------+
+|    202 | Mobile Banking App | Software Development |       102 | Ama Boateng   |
+|    205 | AI Research        | Research             |       106 | Esi Adjei     |
+|    207 | Helpdesk System    | IT Support           |       108 | Akosua Nyarko |
+|    209 | Sales Dashboard    | Sales                |       110 | Efua Ansah    |
++--------+--------------------+----------------------+----------
+
+Question 7.26:
+MariaDB [Projects]> CREATE VIEW EmployeeProjectHours AS
+    -> SELECT
+    ->     e.empNo,
+    ->     e.fName,
+    ->     e.lName,
+    ->     p.projName,
+    ->     w.hoursWorked
+    -> FROM Employee e
+    -> JOIN WorksOn w
+    ->     ON e.empNo = w.empNo
+    -> JOIN Project p
+    ->     ON w.projNo = p.projNo;
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [Projects]> SELECT * FROM EmployeeProjectHours;
++-------+--------+---------+---------------------+-------------+
+| empNo | fName  | lName   | projName            | hoursWorked |
++-------+--------+---------+---------------------+-------------+
+|   101 | John   | Mensah  | Payroll System      |          32 |
+|   102 | Ama    | Boateng | Mobile Banking App  |          40 |
+|   103 | Kwame  | Asante  | Budget Analysis     |          25 |
+|   104 | Abena  | Owusu   | Mobile Banking App  |          38 |
+|   105 | Kofi   | Antwi   | Marketing Campaign  |          30 |
+|   106 | Esi    | Adjei   | AI Research         |          28 |
+|   107 | Yaw    | Darko   | Testing Framework   |          35 |
+|   108 | Akosua | Nyarko  | Helpdesk System     |          22 |
+|   109 | Kojo   | Baah    | Supply Chain System |          40 |
+|   110 | Efua   | Ansah   | Sales Dashboard     |          36 |
++-------+--------+---------+---------------------+-------------+
+10 rows in set (0.003 sec)
+
+
+Question 7.27. a:
+MariaDB [Projects]> SELECT *
+    -> FROM EmpProject;
++-------+--------+------------+
+| empNo | projNo | totalHours |
++-------+--------+------------+
+|   101 |    201 |         32 |
+|   102 |    202 |         40 |
+|   103 |    203 |         25 |
+|   104 |    202 |         38 |
+|   105 |    204 |         30 |
+|   106 |    205 |         28 |
+|   107 |    206 |         35 |
+|   108 |    207 |         22 |
+|   109 |    208 |         40 |
+|   110 |    209 |         36 |
++-------+--------+------------+
+10 rows in set (0.002 sec)
+
+
+Question 7.27. b:
+MariaDB [Projects]> SELECT projNo
+    -> FROM EmpProject
+    -> WHERE projo = 'SCCS';
+ERROR 1054 (42S22): Unknown column 'projo' in 'WHERE'
+
+
+
+Question 7.27 d:
+MariaDB [Projects]> SELECT empNo, totalHours
+    -> FROM EmpProject
+    -> GROUP BY empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+|   101 |         32 |
+|   102 |         40 |
+|   103 |         25 |
+|   104 |         38 |
+|   105 |         30 |
+|   106 |         28 |
+|   107 |         35 |
+|   108 |         22 |
+|   109 |         40 |
+|   110 |         36 |
++-------+------------+
+
+
+Question 7.28:
+A materialized view can be maintained by storing the query result physically and updating it using maintenance strategies. Immediate maintenance uses triggers to update the view on every change, while deferred maintenance periodically recomputes the view from the base table. Incremental maintenance updates only affected tuples based on changes. The view can be maintained without accessing the base table when changes are captured through triggers or a change log, or when sufficient auxiliary metadata exists to determine updates.
+
+
+
